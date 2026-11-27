@@ -1,0 +1,665 @@
+<div class="selectRun">
+
+    <button id="backBtn">
+
+        <span class="material-symbols-outlined">arrow_left_alt</span>
+
+    </button>
+
+    <h1>Select your run</h1>
+
+    <div id="buttonsWrap">
+
+        <button class="selected" id="newRun">New Run</button>
+        <button id="continueRun">Continue</button>
+
+    </div>
+
+    <div class="content appear" id="runWrap">
+
+        <div id="decksWrap">
+
+            <article class="decks">
+
+                <div class="deck" id="d0">
+
+                    <div class="dragSlot">
+
+                        <div class="cardImgWrapper dragCard">
+
+                            <div class="cardImg">
+
+                                <img src="../../assets/playCards/cards_b0.png" alt="Red Deck" class="deckImg">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="infoWrapper">
+
+                        <h2 class="deckTitle" id="0DT">Red Deck</h2>
+                        <div> <p class="deckInfo" id="0DI"><strong style="color: #DF2525;">+1</strong> Discard every round</p> </div>
+
+                    </div>
+                
+                </div>
+
+                <div class="deck" id="d1">
+
+                    <div class="dragSlot">
+
+                        <div class="cardImgWrapper dragCard">
+
+                            <div class="cardImg">
+
+                                <img src="../../assets/playCards/cards_b1.png" alt="Blue Deck" class="deckImg">
+
+                            </div>
+
+                        </div>
+                        
+                    </div>
+
+                    <div class="infoWrapper">
+
+                        <h2 class="deckTitle" id="1DT">Blue Deck</h2>
+                        <div> <p class="deckInfo" id="1DI"><strong style="color: #1199F0;">+1</strong> Hand every round</p> </div>
+
+                    </div>
+                
+                </div>
+
+                <div class="deck" id="d2">
+
+                    <div class="dragSlot">
+
+                        <div class="cardImgWrapper dragCard">
+
+                            <div class="cardImg ">
+
+                                <img src="../../assets/playCards/cards_b2.png" alt="Yellow Deck" class="deckImg">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                    
+                    <div class="infoWrapper">
+
+                        <h2 class="deckTitle" id="2DT">Yellow Deck</h2>
+                        <div> <p class="deckInfo" id="2DI">Start with extra <strong style="color: #F3AD16;">$10</strong></p> </div>
+
+                    </div>
+                
+                </div>
+
+                <div class="deck" id="d3">
+
+                    <div class="dragSlot">
+
+                        <div class="cardImgWrapper dragCard">
+
+                            <div class="cardImg">
+
+                                <img src="../../assets/playCards/cards_b3.png" alt="Green Deck" class="deckImg">
+
+                            </div>
+
+                        </div>
+                        
+                    </div>
+
+
+                    <div class="infoWrapper">
+
+                        <h2 class="deckTitle" id="3DT">Green Deck</h2>
+                        <div> <p class="deckInfo" id="3DI">At the end of each round <br> <strong style="color: #F3AD16;">$2</strong> per remaining <strong style="color: #1199F0;">Hand</strong> <br> <strong style="color: #F3AD16;">$1</strong> per remaining <strong style="color: #DF2525;">Discard</strong> <br> Earn no <strong style="color: #E58524;">Interest</strong> </p> </div>
+
+                    </div>
+                
+                </div>
+
+                <div class="deck" id="d4">
+
+                    <div class="dragSlot">
+
+                        <div class="cardImgWrapper dragCard">
+
+                            <div class="cardImg">
+
+                                <img src="../../assets/playCards/cards_b4.png" alt="Black Deck" class="deckImg">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                    
+                    <div class="infoWrapper">
+
+                        <h2 class="deckTitle" id="4DT">Black Deck</h2>
+                        <div> <p class="deckInfo" id="4DI"><strong style="color: #E58524;">+1</strong> Joker slot <br> <strong style="color: #1199F0;">-1</strong> Hand every round</p> </div>
+
+                    </div>
+                
+                </div>
+
+                <div class="deck" id="d5">
+
+                    <div class="dragSlot">
+
+                        <div class="cardImgWrapper dragCard">
+
+                            <div class="cardImg">
+
+                                <img src="../../assets/playCards/cards_b5.png" alt="Magic Deck" class="deckImg">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="infoWrapper">
+
+                        <h2 class="deckTitle" id="5DT">Magic Deck</h2>
+                        <div> <p class="deckInfo" id="5DI">Start run with the <strong style="color: #9E74CE;">Crystal Ball</strong> voucher and <strong style="color: #E58524;">2</strong> copies of <strong style="color: #9E74CE;">The Fool</strong></p> </div>
+
+                    </div>
+                
+                </div>
+
+                <div class="deck" id="d6">
+
+                    <div class="dragSlot">
+
+                        <div class="cardImgWrapper dragCard">
+
+                            <div class="cardImg">
+
+                                <img src="../../assets/playCards/cards_b6.png" alt="Nebula Deck" class="deckImg">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                    
+                    <div class="infoWrapper">
+
+                        <h2 class="deckTitle" id="6DT">Nebula Deck</h2>
+                        <div> <p class="deckInfo" id="6DI">Start run with the <strong style="color: #03A4C7;">Telescope</strong> voucher <br> <strong style="color: #DF2525;">-1</strong> consumable slot</p> </div>
+
+                    </div>
+                
+                </div>
+
+                <div class="deck" id="d7">
+
+                    <div class="dragSlot">
+
+                        <div class="cardImgWrapper dragCard">
+
+                            <div class="cardImg">
+
+                                <img src="../../assets/playCards/cards_b7.png" alt="Ghost Deck" class="deckImg">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="infoWrapper">
+
+                        <h2 class="deckTitle" id="7DT">Ghost Deck</h2>
+                        <div> <p class="deckInfo" id="7DI"><strong style="color: #2E76FD;">Spectral</strong> cards may appear in the Shop, start with a <strong style="color: #2E76FD;">Hex</strong> card</p> </div>
+
+                    </div>
+                
+                </div>
+
+                <div class="deck" id="d8">
+
+                    <div class="dragSlot">
+
+                        <div class="cardImgWrapper dragCard">
+
+                            <div class="cardImg">
+
+                                <img src="../../assets/playCards/cards_b8.png" alt="Abandoned Deck" class="deckImg">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="infoWrapper">
+
+                        <h2 class="deckTitle" id="8DT">Abandoned Deck</h2>
+                        <div> <p class="deckInfo" id="8DI">Start run with no <strong style="color: #E58524;">Face Cards</strong> in your deck</p> </div>
+
+                    </div>
+                
+                </div>
+
+                <div class="deck" id="d9">
+
+                    <div class="dragSlot">
+
+                        <div class="cardImgWrapper dragCard">
+
+                            <div class="cardImg">
+
+                                <img src="../../assets/playCards/cards_b9.png" alt="Checkered Deck" class="deckImg">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="infoWrapper">
+
+                        <h2 class="deckTitle" id="9DT">Checkered Deck</h2>
+                        <div> <p class="deckInfo" id="9DI">Start run with <strong style="color: #E58524;">26</strong> <strong style="color: #170C6C;">Spade</strong> and <strong style="color: #E58524;">26</strong> <strong style="color: #B42515;">Hearts</strong> in deck</p> </div>
+
+                    </div>
+                
+                </div>
+
+                <div class="deck" id="dA">
+
+                    <div class="dragSlot">
+
+                        <div class="cardImgWrapper dragCard">
+
+                            <div class="cardImg">
+
+                                <img src="../../assets/playCards/cards_bA.png" alt="Zodiac Deck" class="deckImg">
+                            
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="infoWrapper">
+
+                        <h2 class="deckTitle" id="aDT">Zodiac Deck</h2>
+                        <div> <p class="deckInfo" id="aDI">Start run with <strong style="color: #9E74CE;">Tarot Merchant</strong>, <strong style="color: #03A4C7;">Planet Merchant</strong> and <strong style="color: #E58524;">Overstock</strong> </p> </div>
+
+                    </div>
+                
+                </div>
+
+                <div class="deck" id="dB">
+
+                    <div class="dragSlot">
+
+                        <div class="cardImgWrapper dragCard">
+
+                            <div class="cardImg">
+
+                                <img src="../../assets/playCards/cards_bB.png" alt="Painted Deck" class="deckImg">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="infoWrapper">
+
+                        <h2 class="deckTitle" id="bDT">Painted Deck</h2>
+                        <div> <p class="deckInfo" id="bDI"><strong style="color: #E58524;">+2</strong> hand size <br> <strong style="color: #DF2525;">-1</strong> Joker Slot</p> </div>
+
+                    </div>
+                
+                </div>
+
+                <div class="deck" id="dC">
+
+                    <div class="dragSlot">
+
+                        <div class="cardImgWrapper dragCard">
+
+                            <div class="cardImg">  
+
+                                <img src="../../assets/playCards/cards_bC.png" alt="Anaglyph Deck" class="deckImg">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="infoWrapper">
+
+                        <h2 class="deckTitle" id="cDT">Anaglyph Deck</h2>
+                        <div> <p class="deckInfo" id="cDI">After defeating each <strong style="color: #E58524;">Boss Blind</strong>, gain a <strong style="color: #E58524;">Double Tag</strong></p> </div>
+
+                    </div>
+                
+                </div>
+
+                <div class="deck" id="dD">
+
+                    <div class="dragSlot">
+
+                        <div class="cardImgWrapper dragCard">
+
+                            <div class="cardImg">
+
+                                <img src="../../assets/playCards/cards_bD.png" alt="Plasma Deck" class="deckImg">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="infoWrapper">
+
+                        <h2 class="deckTitle" id="dDT">Plasma Deck</h2>
+                        <div> <p class="deckInfo" id="dDI">Balance <strong style="color: #1199F0;">Chips</strong> and <strong style="color: #DF2525;">Mult</strong> when calculating score for played hand <br> <strong style="color: #DF2525;">X2</strong> base Blind size</p> </div>
+
+                    </div>
+                
+                </div>
+
+                <div class="deck" id="dE">
+
+                    <div class="dragSlot">
+
+                        <div class="cardImgWrapper dragCard">
+
+                            <div class="cardImg">
+
+                                <img src="../../assets/playCards/cards_bE.png" alt="Erratic Deck" class="deckImg">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="infoWrapper">
+
+                        <h2 class="deckTitle" id="eDT">Erratic Deck</h2>
+                        <div> <p class="deckInfo" id="eDI">All <strong style="color: #E58524;">Ranks</strong> and <strong style="color: #E58524;">Suits</strong> in deck are randomized</p> </div>
+
+                    </div>
+                
+                </div>
+
+            </article>
+
+            <button class="left" id="deckL" disabled>
+
+                <span class="material-symbols-outlined">chevron_left</span>
+
+            </button>
+
+            <button class="right" id="deckR">
+
+                <span class="material-symbols-outlined">chevron_right</span>
+
+            </button>
+
+        </div>
+
+        <div class="settings">
+
+            <div id="stakesWrap">
+
+                <article class="stakes">
+
+                    <div class="stake" id="s0">
+
+                        <img src="../../assets/misc/chip_0.png" alt="White Chip" class="chipImg">
+
+                        <div class="infoWrapper">
+
+                            <h2 class="stakeTitle" id="0ST">White Stake</h2>
+                            <div> <p class="stakeInfo" id="0SI">Base difficulty</p> </div>
+
+                        </div>
+                    
+                    </div>
+
+                    <div class="stake" id="s1">
+
+                        <img src="../../assets/misc/chip_1.png" alt="Red Chip" class="chipImg">
+
+                        <div class="infoWrapper">
+
+                            <h2 class="stakeTitle" id="1ST">Red Stake</h2>
+                            <div class="stakeWrap"> <p class="stakeInfo" id="1SI"><strong style="color: #E58524;">Small Blind</strong> give no reward money</p> <p class="stakeInfo allS">Applies all previous Stakes</p> </div>
+
+                        </div>
+                    
+                    </div>
+
+                    <div class="stake" id="s2">
+
+                        <img src="../../assets/misc/chip_2.png" alt="Green Chip" class="chipImg">
+
+                        <div class="infoWrapper">
+
+                            <h2 class="stakeTitle" id="2ST">Green Stake</h2>
+                            <div class="stakeWrap"> <p class="stakeInfo" id="2SI">Required score scales faster for each <strong style="color: #E58524;">Ante</strong></p> <p class="stakeInfo allS">Applies all previous Stakes</p> </div>
+
+                        </div>
+                    
+                    </div>
+
+                    <div class="stake" id="s3">
+
+                        <img src="../../assets/misc/chip_3.png" alt="Black Chip" class="chipImg">
+
+                        <div class="infoWrapper">
+
+                            <h2 class="stakeTitle" id="3ST">Black Stake</h2>
+                            <div class="stakeWrap"> <p class="stakeInfo" id="3SI">Shop can have <strong style="color: #E58524;">Eternal</strong> Jokers <br> <i style="color: #3C565E;">(Can't be sold or destroyed)</i> </p><p class="stakeInfo allS">Applies all previous Stakes</p> </div>
+
+                        </div>
+                    
+                    </div>
+
+                    <div class="stake" id="s4">
+
+                        <img src="../../assets/misc/chip_4.png" alt="Blue Chip" class="chipImg">
+
+                        <div class="infoWrapper">
+
+                            <h2 class="stakeTitle" id="4ST">Blue Stake</h2>
+                            <div class="stakeWrap"> <p class="stakeInfo" id="4SI"><strong style="color: #DF2525;">-1</strong> Discard </p><p class="stakeInfo allS">Applies all previous Stakes</p> </div>
+
+                        </div>
+                    
+                    </div>
+
+                    <div class="stake" id="s5">
+
+                        <img src="../../assets/misc/chip_5.png" alt="Purple Chip" class="chipImg">
+
+                        <div class="infoWrapper">
+
+                            <h2 class="stakeTitle" id="5ST">Purple Stake</h2>
+                            <div class="stakeWrap"> <p class="stakeInfo" id="5SI">Required score scales faster for each <strong style="color: #E58524;">Ante</strong></p> <p class="stakeInfo allS">Applies all previous Stakes</p> </div>
+
+                        </div>
+                    
+                    </div>
+
+                    <div class="stake" id="s6">
+
+                        <img src="../../assets/misc/chip_6.png" alt="Orange Chip" class="chipImg">
+
+                        <div class="infoWrapper">
+
+                            <h2 class="stakeTitle" id="6ST">Orange Stake</h2>
+                            <div class="stakeWrap"> <p class="stakeInfo" id="6SI">Shop can have <strong style="color: #E58524;">Perishable</strong> Jokers <br> <i style="color: #3C565E;">(Debuffed after 5 rounds)</i> </p><p class="stakeInfo allS">Applies all previous Stakes</p> </div>
+
+                        </div>
+                    
+                    </div>
+
+                    <div class="stake" id="s7">
+
+                        <img src="../../assets/misc/chip_7.png" alt="Gold Chip" class="chipImg">
+
+                        <div class="infoWrapper">
+
+                            <h2 class="stakeTitle" id="7ST">Gold Stake</h2>
+                            <div class="stakeWrap"> <p class="stakeInfo" id="7SI">Shop can have <strong style="color: #E58524;">Rental</strong> Jokers <br> <i style="color: #3C565E;">(Costs <strong style="color: #E58524;">$3</strong> by round)</i> </p><p class="stakeInfo allS">Applies all previous Stakes</p> </div>
+
+                        </div>
+                    
+                    </div>
+
+                </article>
+
+                <button class="left" id="stakeL" disabled>
+
+                    <span class="material-symbols-outlined">chevron_left</span>
+
+                </button>
+
+                <button class="right" id="stakeR">
+
+                    <span class="material-symbols-outlined">chevron_right</span>
+
+                </button>
+
+            </div>
+
+            <article class="run">
+
+                <form id="runSeed">
+
+                    <input type="text" name="seed" id="seed" placeholder="Enter seed" maxlength="8" disabled>
+
+                    <div>
+
+                        <input type="checkbox" name="hasSeed" id="hasSeed">
+                        <label for="hasSeed" style="color: white;">Seeded Run</label>
+
+                    </div>
+
+                    <button type="button" name="play" id="play">Play</button>
+
+                </form>
+
+
+            </article>
+
+        </div>
+
+    </div>
+
+    <div class="content" id="nothing" style="display: none;">
+
+        <h2 id="msgError" style="color: white;">Sorry, no current run available</h2>
+        <button id="goBack">Start a new one</button>
+
+    </div>
+
+    <div class="content" id="continueWrap" style="display: none;">
+
+        <div id="currentDeckImg">
+
+            <img src="" alt="currentDeck">
+
+            <div class="infoTinyWrap" id="deckTinyInfo">
+
+                <h6 id="deckTitleInfo">##DECKTITLE##</h6>
+                <p id="deckContInfo">##DECKINFO##</p>
+
+            </div>
+
+        </div>
+
+
+        <div id="continueInfo">
+
+            <div class="titles">
+
+                <h2 id="continueDeck">##DECK## Deck</h2>
+                <h4 id="continueDate">##LAST DATE##</h4>
+
+            </div>
+
+            <div id="infoContWrap">
+
+                <div id="stakeContWrap">
+
+                    <h3>Stake</h3>
+                    <p id="continueStake">##STAKE##</p>
+
+                    <div class="infoTinyWrap" id="stakeTinyInfo">
+
+                        <h6 id="stakeTitleInfo">##STAKETITLE##</h6>
+                        <p id="stakeContInfo">##STAKEINFO##</p>
+
+                    </div>
+
+                </div>
+
+                <h3>Ante</h3>
+                <p id="continueAnte" style="color:#1199F0">##ANTE##</p>
+
+                <h3>Round</h3>
+                <p id="continueRound" style="color:#DF2525">##ROUND##</p>
+
+                <h3>Money</h3>
+                <p id="continueMoney" style="color:#F3AD16">##MONEY##</p>
+
+                <div id="bestContWrap">
+
+                    <h3>Highest score hand</h3>
+                    <p id="continueBestHand" style="color: #DF2525;">##BESTHAND##</p>
+
+                    <div class="infoTinyWrap" id="bestTinyInfo">
+
+                        <h6 id="bestTitleInfo">##POKERHAND## ##LEVELHAND##</h6>
+
+                        <div id="scoreWrap">
+
+                            <div id="bestContChips">
+
+                                <p>##CHIPS##</p>
+
+                            </div>
+                            <p>X</p>
+                            <div id="bestContMult">
+
+                                <p>##MULT##</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <h3 class="seedShow">Seed</h3>
+
+                <p class="seedShow" id="continueSeed">##SEED##</p>
+
+            </div>
+
+            <button id="continuePlay">Play</button>
+
+        </div>
+
+    </div>
+
+</div>

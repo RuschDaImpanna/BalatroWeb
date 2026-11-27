@@ -1,0 +1,234 @@
+import { playSfx } from './sound.js'
+import { killCard } from '../screens/common/cardsAnim.js'
+
+document.addEventListener('DOMContentLoaded', loadScreen('main'))
+
+const screen = document.getElementById('screen')
+const UI = document.getElementById('ui')
+let module
+let html
+
+export async function changeScreen(newScreen, transition, hasUI) {
+
+    const transitionDiv = document.getElementById('transition')
+
+    //Transition
+    const timeTransition = new Promise((resolve) => {
+
+        switch (transition) { 
+            
+            case "fade":
+
+                transitionDiv.replaceChildren(...screen.childNodes)
+                screen.innerHTML = ''
+                screen.style.opacity = 0
+
+                for (let i = 5; i >= 0; i--) {
+
+                    const opacity = i / 5;
+
+                    setTimeout(() => {
+
+                        transitionDiv.style.opacity = opacity
+
+                        if (i == 0) {
+
+                            resolve()
+
+                        }
+
+                    }, (5 - i) * 35)
+
+                }
+
+                break
+
+            case "curtain":
+
+                transitionDiv.style.display = 'flex'
+                transitionDiv.style.justifyContent = 'center'
+                transitionDiv.style.alignItems = 'center'
+
+                const bg = document.createElement('div')
+                bg.classList.add('curtain', 'openCurtain')
+                bg.style.position = 'absolute'
+                bg.style.zIndex = '999'
+                bg.style.animation = 'bgZoomIn 1s ease-in-out forwards'
+
+                const cardWrap = document.createElement('div')
+                cardWrap.classList.add('cardImgWrapper')
+                cardWrap.style.zIndex = '1000'
+                cardWrap.style.animation = 'openCard 0.5s cubic-bezier(0, 0, 0.15, 1) forwards'
+
+                    const card = document.createElement('div')
+                    card.classList.add('cardImg', 'backCard')
+
+                    setTimeout(() => card.classList.remove('backCard'), 250)
+
+                        const cardBg = document.createElement('img')
+                        cardBg.src = '../assets/playCards/cards_e0.png'
+                        const cardImg = document.createElement('img')
+                        const suits = ['S', 'H', 'D', 'C']
+                        cardImg.src = `../assets/playCards/cards_${suits[Math.floor(Math.random() * suits.length)]}${Math.floor(Math.random() * 13) + 1}.png`
+
+                        card.append(cardBg, cardImg)
+                    
+                    cardWrap.append(card)
+
+                transitionDiv.append(bg, cardWrap)
+
+                const runInfo = JSON.parse(localStorage.getItem('runInfo'))
+                console.log(runInfo)
+
+                document.documentElement.style.setProperty("--backCard", `url("../../assets/playCards/cards_b${runInfo.run.deck}.png")`)
+
+                playSfx('cardFan')
+
+                setTimeout(() => resolve(), 1000)
+
+                break
+
+            default:
+
+                transitionDiv.replaceChildren(...screen.childNodes)
+                screen.innerHTML = ''
+                screen.style.opacity = 0
+                resolve()
+
+                break
+
+
+        }
+
+    })
+
+    timeTransition
+        .then(() => hasUI ? loadUI() : (UI.innerHTML = ''))
+            .then(() => loadScreen(newScreen, hasUI))
+                .then(() => {
+
+                    switch (transition) { 
+            
+                        case "fade":
+
+                            transitionDiv.innerHTML = ''
+                            transitionDiv.style.opacity = ''
+
+                            for (let i = 0; i <= 10; i++) {
+
+                                const opacity = i / 10
+
+                                setTimeout(() => {
+
+                                    screen.style.opacity = opacity
+
+                                }, i * 35)
+
+                            }
+
+                            break
+
+                        case "curtain":
+
+                            const bg = transitionDiv.querySelector('.curtain')
+                            bg.classList.add('closeCurtain')
+                            bg.classList.remove('openCurtain')
+                            bg.style.animation = 'bgZoomOut 1s ease-in-out forwards'
+
+                            killCard(document.querySelector('#transition .cardImgWrapper'))
+
+                            setTimeout(() => {
+
+                                bg.remove()
+
+                                transitionDiv.style.display = ''
+                                transitionDiv.style.justifyContent = ''
+                                transitionDiv.style.alignItems = ''
+
+                            }, 1000)
+                            
+                            break
+                            
+                        default:
+
+                            transitionDiv.innerHTML = ''
+                            transitionDiv.style.opacity = ''
+                            screen.style.opacity = 1
+
+                            break
+
+                    }
+
+                })
+
+}
+
+async function loadScreen(name, hasUI) {
+
+
+    //Load JS and HTML
+    module = await import(`../screens/${name}/${name}.js`)
+    html = await fetch(`../screens/${name}/${name}.html`).then(r => r.text())
+
+    screen.innerHTML = html
+    document.title = module.screen.title
+
+    // Load CSS
+    loadCSS(module.screen.css, hasUI)
+
+    //Change Favicon
+    const favicon = document.querySelector("link[rel='icon']")
+    favicon.href = module.screen.favicon
+
+    document.body.style.background = module.screen.bg
+
+    await module.screen.onLoad()
+
+}
+
+async function loadUI() {
+
+    //Load JS and HTML
+    module = await import(`../screens/ui/ui.js`)
+    html = await fetch(`../screens/ui/ui.html`).then(r => r.text())
+
+    ui.innerHTML = html
+
+    //Load CSS
+    const link = document.createElement("link")
+
+    link.rel = "stylesheet"
+    link.href = '../screens/ui/ui.css'
+
+    document.head.appendChild(link)
+    currentLinks.push(link)
+
+    await module.screen.onLoad()
+
+}
+
+
+//Load CSS
+let currentLinks = []
+function loadCSS (files, hasUI) {
+
+    for (const link of currentLinks) {
+
+        if (hasUI && link.href.endsWith('ui.css')) continue
+        link.remove()
+        
+    }
+
+    files.forEach(file =>{
+
+        const link = document.createElement("link")
+
+        link.rel = "stylesheet"
+        link.href = file
+
+        document.head.appendChild(link)
+        currentLinks.push(link)
+
+    })
+
+}

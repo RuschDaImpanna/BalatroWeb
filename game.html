@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="author" content="Rusch Da Impanna">
+
+        <meta name="description" content="Balatro Web Port">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Balatro Web Port</title>
+
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/seedrandom/3.0.5/seedrandom.min.js"></script>
+
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+        <link href="screens/common/transitions.css" rel="stylesheet">
+
+        <link rel="icon" type="image/x-icon" href="assets/misc/ui_1.png">
+
+    </head>
+
+    <body style="width: 100vw; height: 100vh; margin: 0; font-family: 'Balatro Font', sans-serif; overflow: hidden;">
+
+        <!-- Music Player 0 --> <audio id="music0" loop preload="auto"></audio>
+        <!-- Music Player 1 --> <audio id="music1" loop preload="auto"></audio>
+        <!-- SFX Channel 1 --> <audio id="sfx0" preload="auto"></audio>
+        <!-- SFX Channel 2 --> <audio id="sfx1" preload="auto"></audio>
+        <!-- SFX Channel 3 --> <audio id="sfx2" preload="auto"></audio>
+
+        <div id="transition" style="width: 100%; height: 100%; position: absolute; pointer-events: none;"></div>
+        <main id="ui"></main>
+        <main id="screen"></main>
+
+        <script type="module" src="js/game.js"></script>
+        <script type="module" src="js/sound.js"></script>
+
+    </body>
+
+</html>

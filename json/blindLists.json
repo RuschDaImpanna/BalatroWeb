@@ -7,6 +7,7 @@
                 "name": "Small Blind",
                 "description": "",
                 "image": "../assets/blinds/blind_01.png",
+                "color":"#126698",
                 "scale": 1
                 
             },
@@ -15,6 +16,7 @@
                 "name": "Big Blind",
                 "description": "",
                 "image": "../assets/blinds/blind_02.png",
+                "color":"#F3AD16",
                 "scale": 1.5
                 
             }
