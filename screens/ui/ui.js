@@ -8,14 +8,14 @@ export const screen = {
 
         const infoTab = await import(`../common/infoTab.js`)
         const optionTab = await import(`../common/optionTab.js`)
-
-        const runBtn = document.getElementById('runInfo')
-        const optionBtn = document.getElementById('options')
+        const deckTab = await import(`../common/deckTab.js`)
 
         soundToClickClass('#bottomInfo #buttons button', 'button')
+        soundToClickClass('#ui #deck', 'button')
 
-        await infoTab.execute(runBtn)
-        await optionTab.execute(optionBtn)
+        document.getElementById('runInfo').addEventListener('click', await infoTab.execute)
+        document.getElementById('options').addEventListener('click', await optionTab.execute)
+        document.getElementById('deck').addEventListener('click', await deckTab.execute)
 
     }
 
@@ -32,8 +32,6 @@ export function updateLeftInfo () {
     const handsScore = document.getElementById('hands')
     const discardsScore = document.getElementById('discards')
     const handSizeScore = document.getElementById('handSize')
-
-    console.log(runUtilities)
 
     anteScore.innerText = runUtilities.run.ante
     roundScore.innerHTML = runUtilities.run.round
@@ -58,6 +56,7 @@ export function sumAnimation (container, value, finalValue) {
 
         const colorBg = value >= 0 ? '#F3AD16':'#DF2525'
         const symbol = value >= 0 ? '+': ''
+        const delaySpeed = Number(localStorage.getItem('gameSpeed'))
 
         container.innerText = symbol + value
         container.style.color = 'white'
@@ -71,7 +70,7 @@ export function sumAnimation (container, value, finalValue) {
 
             resolve()
 
-        }, 500)
+        }, delaySpeed/2)
 
     })
 

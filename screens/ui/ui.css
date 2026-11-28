@@ -777,20 +777,22 @@
 
 }
 
-.infoSwalContainer {
+.infoSwalContainer, .deckSwalContainer {
 
     grid-template-rows: 0.5fr 5fr 0.5fr;
+    height: 100vh;
+
     overflow: hidden !important;
 
-    .infoSwalPopup  {
+}
 
-        grid-template-rows: 0.25fr 4fr 0.25fr;
+.infoSwalPopup  {
 
-        height: 100%;
+    grid-template-rows: 0.25fr 4fr 0.25fr;
 
-        border: 5px solid #90ACB4;
+    height: 100%;
 
-    }
+    border: 5px solid #90ACB4;
 
 }
 
@@ -1530,5 +1532,20 @@
         padding-left: 2cqw;
 
     }
+
+}
+
+.deckSwalPopup {
+
+    display: grid;
+    grid-template-rows: 0 0.25fr 3fr 0.25fr;
+
+    height: 100%;
+    width: 85vw;
+
+    border: 5px solid #90ACB4;
+    box-sizing: border-box;
+
+    overflow: hidden;
 
 }

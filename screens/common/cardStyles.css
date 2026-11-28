@@ -570,17 +570,22 @@
     align-items: center;
 
     .cardImgWrapper {
-        
-        position: relative;
-        width: 25%;
-        aspect-ratio: 14 / 19;
 
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        
+        width: 25%;
+
     }
 
+}
+
+.cardImgWrapper {
+        
+    position: relative;
+    aspect-ratio: 14 / 19;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
 }
 
 .dragCard {

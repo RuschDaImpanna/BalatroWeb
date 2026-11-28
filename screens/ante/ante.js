@@ -17,13 +17,14 @@ export const screen = {
         'screens/common/option.css'
     ],
 
-    bg: '#B8E0AD',
+    bg: '#8DBF7E',
 
     async onLoad() {
 
         const runUtilities = JSON.parse(localStorage.getItem('runInfo'))
         const randomFromSeed = new Math.seedrandom(runUtilities.run.seed)
         const anteBase = blindList[1][runUtilities.run.base][runUtilities.run.ante]
+        const gameSpeed = Number(localStorage.getItem('gameSpeed'))
 
         let availableTags = tagList
         if (runUtilities.run.ante <= 1) {
@@ -56,7 +57,7 @@ export const screen = {
             blindsHolder.classList.remove('hidden')
             playSfx('cancel')
         
-        }, 1000)
+        }, gameSpeed)
 
         const delay = ms => new Promise(resolve => setTimeout(resolve, ms))
         setTimeout(async () => {
@@ -80,7 +81,7 @@ export const screen = {
                 await delay(25)
             }
 
-        }, 1500)
+        }, gameSpeed+500)
 
         const rerollButton = document.getElementById('rerollBlind')
 
@@ -205,7 +206,6 @@ export const screen = {
     
         document.querySelectorAll('.tagSelInfo').forEach((element, i) => {
     
-            console.log(availableTags[tagRand[i]])
             const created = createTag(availableTags[tagRand[i]].info, false)
     
             if (availableTags[tagRand[i]].id == 21) {
@@ -324,8 +324,6 @@ export const screen = {
         
         document.querySelectorAll('.blindBtn').forEach((btn, id) => {
         
-            const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms))
-        
             btn.addEventListener('click', async () => {
         
                 blindsHolder.classList.add('hidden')
@@ -398,7 +396,7 @@ export async function checkTagUpdate() {
     const runUtilities = JSON.parse(localStorage.getItem('runInfo'))
     const randomFromSeed = new Math.seedrandom(runUtilities.run.seed)
 
-    const delaySpeed = localStorage.getItem('gameSpeed')
+    const delaySpeed = Number(localStorage.getItem('gameSpeed'))
 
     const skipTags = runUtilities.inventory.skipTags
     const tagDisplay = document.getElementById('tags')
@@ -557,7 +555,6 @@ export function rerollBoss (blindBoss) {
     runUtilities.gameState.boss = bossesToChoose[Math.floor(randomFromSeed()*bossesToChoose.length)]
     runUtilities.gameState.playedBosses.push(bossesToChoose.indexOf(runUtilities.gameState.boss))
     if (!blindBoss) saveToLocal(runUtilities)
-    console.log(runUtilities.gameState.boss, runUtilities.gameState.playedBosses)
 
     if (!blindBoss) return
 

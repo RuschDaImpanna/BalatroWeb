@@ -47,9 +47,14 @@
 
     }
 
-    button:not(:active) {
+    button:not(:disabled) {
 
         box-shadow: 5px 5px 0 black;
+
+    }
+    button:disabled {
+
+        cursor: not-allowed;
 
     }
 
@@ -107,7 +112,7 @@
             width: 90%;
 
         }
-        button:active {
+        button:active:not(:disabled) {
 
             background-color: #EC7717;
             

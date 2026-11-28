@@ -10,6 +10,8 @@ let html
 
 export async function changeScreen(newScreen, transition, hasUI) {
 
+    const gameSpeed = Number(localStorage.getItem('gameSpeed'))
+
     const transitionDiv = document.getElementById('transition')
 
     //Transition
@@ -20,6 +22,7 @@ export async function changeScreen(newScreen, transition, hasUI) {
             case "fade":
 
                 transitionDiv.replaceChildren(...screen.childNodes)
+                transitionDiv.style.transition = 'opacity .15s ease'
                 screen.innerHTML = ''
                 screen.style.opacity = 0
 
@@ -37,7 +40,7 @@ export async function changeScreen(newScreen, transition, hasUI) {
 
                         }
 
-                    }, (5 - i) * 35)
+                    }, (5 - i) * (gameSpeed/50))
 
                 }
 
@@ -53,7 +56,7 @@ export async function changeScreen(newScreen, transition, hasUI) {
                 bg.classList.add('curtain', 'openCurtain')
                 bg.style.position = 'absolute'
                 bg.style.zIndex = '999'
-                bg.style.animation = 'bgZoomIn 1s ease-in-out forwards'
+                bg.style.animation = `bgZoomIn ${gameSpeed/1000}s ease-in-out forwards`
 
                 const cardWrap = document.createElement('div')
                 cardWrap.classList.add('cardImgWrapper')
@@ -84,7 +87,7 @@ export async function changeScreen(newScreen, transition, hasUI) {
 
                 playSfx('cardFan')
 
-                setTimeout(() => resolve(), 1000)
+                setTimeout(() => resolve(), gameSpeed)
 
                 break
 
@@ -122,7 +125,7 @@ export async function changeScreen(newScreen, transition, hasUI) {
 
                                     screen.style.opacity = opacity
 
-                                }, i * 35)
+                                }, i * (gameSpeed/50))
 
                             }
 
@@ -131,9 +134,9 @@ export async function changeScreen(newScreen, transition, hasUI) {
                         case "curtain":
 
                             const bg = transitionDiv.querySelector('.curtain')
-                            bg.classList.add('closeCurtain')
                             bg.classList.remove('openCurtain')
-                            bg.style.animation = 'bgZoomOut 1s ease-in-out forwards'
+                            bg.classList.add('closeCurtain')
+                            bg.style.animation = `bgZoomOut ${gameSpeed/1000}s ease-in-out forwards`
 
                             killCard(document.querySelector('#transition .cardImgWrapper'))
 
@@ -145,7 +148,7 @@ export async function changeScreen(newScreen, transition, hasUI) {
                                 transitionDiv.style.justifyContent = ''
                                 transitionDiv.style.alignItems = ''
 
-                            }, 1000)
+                            }, gameSpeed+(gameSpeed/6.67))
                             
                             break
                             

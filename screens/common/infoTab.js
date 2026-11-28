@@ -8,241 +8,236 @@ async function getPopupInfo () {
 
 }
 
-export const execute = (runBtn) => {
+export const execute = async () => {
 
-    runBtn.addEventListener('click', async () => {
+    const iFrameBlind = takeIframe()
+    document.body.append(iFrameBlind)
 
-        const iFrameBlind = takeIframe()
-        document.body.append(iFrameBlind)
+    const popup = await getPopupInfo()
 
-        const popup = await getPopupInfo()
+    Swal.fire({
 
-        Swal.fire({
+        html: popup,
+        showCloseButton: true,
+        showConfirmButton: false,
+        background: '#3C565E',
+        customClass: {
+            container: 'infoSwalContainer',
+            popup: 'infoSwalPopup'
+        },
+        didOpen: () => {
 
-            html: popup,
-            showCloseButton: true,
-            showConfirmButton: false,
-            background: '#3C565E',
-            customClass: {
-                container: 'infoSwalContainer',
-                popup: 'infoSwalPopup'
-            },
-            didOpen: () => {
+            //Load SFX
+            soundToClickClass('.swal2-container button', 'button')
+            
+            const modal = Swal.getPopup()
 
-                //Load SFX
-                soundToClickClass('.swal2-container button', 'button')
+            //Menu top buttons
+            const menuBtns = Array.from(modal.querySelector('.menuRun').children)
+            const infoTab = modal.querySelector('.infoRun').children
+
+            //Menu poker tab buttons
+            const pokerBtns = Array.from(modal.querySelector('.pokerBtn').children)
+            const pokerInfo = modal.querySelector('.pokerInfo').children
+
+            //Find hand description stuff
+            const info = modal.querySelector('#poker1')
+            const handsL = modal.querySelector('#handsL')
+            const handsR = modal.querySelector('#handsR')
+            let handsPos = 0
+            const infoDisplay = modal.querySelectorAll('.handInfoCards')
+
+            //Find line of poker
+            const linesPoker = modal.querySelectorAll('.pokerHandLine')
+
+            //Menu buttons functions
+            menuBtns.forEach((element, index) => {
+
+                element.addEventListener('click', () => {
+
+                    openCorrespondingTab(index, infoTab, modal, 'appear')
+
+                    menuBtns.find(e => e.classList.contains('selected')).classList.remove('selected')
+                    element.classList.add('selected')
+
+                })
                 
-                const modal = Swal.getPopup()
+            })
+            pokerBtns.forEach((element, index) => {
 
-                //Menu top buttons
-                const menuBtns = Array.from(modal.querySelector('.menuRun').children)
-                const infoTab = modal.querySelector('.infoRun').children
+                element.addEventListener('click', () => {
 
-                //Menu poker tab buttons
-                const pokerBtns = Array.from(modal.querySelector('.pokerBtn').children)
-                const pokerInfo = modal.querySelector('.pokerInfo').children
+                    openCorrespondingTab(index, pokerInfo, modal, 'pokerAppear')
 
-                //Find hand description stuff
-                const info = modal.querySelector('#poker1')
-                const handsL = modal.querySelector('#handsL')
-                const handsR = modal.querySelector('#handsR')
-                let handsPos = 0
-                const infoDisplay = modal.querySelectorAll('.handInfoCards')
-
-                //Find line of poker
-                const linesPoker = modal.querySelectorAll('.pokerHandLine')
-
-                //Menu buttons functions
-                menuBtns.forEach((element, index) => {
-
-                    element.addEventListener('click', () => {
-
-                        openCorrespondingTab(index, infoTab, modal, 'appear')
-
-                        menuBtns.find(e => e.classList.contains('selected')).classList.remove('selected')
-                        element.classList.add('selected')
-
-                    })
-                    
-                })
-                pokerBtns.forEach((element, index) => {
-
-                    element.addEventListener('click', () => {
-
-                        openCorrespondingTab(index, pokerInfo, modal, 'pokerAppear')
-
-                        pokerBtns.find(e => e.classList.contains('selected')).classList.remove('selected')
-                        element.classList.add('selected')
-
-                    })
-                    
-                })
-
-                //Scroll buttons functions
-                info.addEventListener('scroll', () => {
-
-                    handsPos = updateByScroll(info)
-
-                    enableButtons (handsPos, info, handsR, handsL)
+                    pokerBtns.find(e => e.classList.contains('selected')).classList.remove('selected')
+                    element.classList.add('selected')
 
                 })
-                handsL.addEventListener('click', () => {
+                
+            })
+
+            //Scroll buttons functions
+            info.addEventListener('scroll', () => {
+
+                handsPos = updateByScroll(info)
+
+                enableButtons (handsPos, info, handsR, handsL)
+
+            })
+            handsL.addEventListener('click', () => {
+
+                handsPos = moveLeft (handsPos, info)
+
+                enableButtons (handsPos, info, handsR, handsL)
+
+            })
+            handsR.addEventListener('click', () => {
+
+                handsPos = moveRight (handsPos, info)
+
+                enableButtons (handsPos, info, handsR, handsL)
+
+            })
+
+            //If click on the lines, go to description of hand
+            soundToClickClass('.pokerHandLine', 'button')
+            linesPoker.forEach((element, index) => {
+
+                element.addEventListener('click', () => {
+
+                    openCorrespondingTab(1, pokerInfo, modal, 'pokerAppear')
+
+                    pokerBtns.find(e => e.classList.contains('selected')).classList.remove('selected')
+                    pokerBtns[1].classList.add('selected')
+
+                    const itemsWidth = info.children[0].clientWidth * 1.125
+                    info.scrollTo({ left: Math.abs(index - linesPoker.length+1) * itemsWidth, behavior: 'smooth' })
+
+                })
+
+            })
+
+            //Display cards
+            infoDisplay.forEach((element, index) => {
+
+                placeHandCardsInfo(element, index)
+                
+            })
+
+            //Scroll with keyboard too
+            modal.addEventListener('keydown', (event) => {
+
+                const keyName = event.key;
+
+                if (keyName === 'ArrowLeft' || keyName.toLowerCase() === 'a') {
 
                     handsPos = moveLeft (handsPos, info)
 
                     enableButtons (handsPos, info, handsR, handsL)
 
-                })
-                handsR.addEventListener('click', () => {
+                }
+                if (keyName === 'ArrowRight' || keyName.toLowerCase() === 'd') {
 
                     handsPos = moveRight (handsPos, info)
 
                     enableButtons (handsPos, info, handsR, handsL)
 
-                })
-
-                //If click on the lines, go to description of hand
-                soundToClickClass('.pokerHandLine', 'button')
-                linesPoker.forEach((element, index) => {
-
-                    element.addEventListener('click', () => {
-
-                        openCorrespondingTab(1, pokerInfo, modal, 'pokerAppear')
-
-                        pokerBtns.find(e => e.classList.contains('selected')).classList.remove('selected')
-                        pokerBtns[1].classList.add('selected')
-
-                        const itemsWidth = info.children[0].clientWidth * 1.125
-                        info.scrollTo({ left: Math.abs(index - linesPoker.length+1) * itemsWidth, behavior: 'smooth' })
-
-                    })
-
-                })
-
-                //Display cards
-                infoDisplay.forEach((element, index) => {
-
-                    placeHandCardsInfo(element, index)
-                    
-                })
-
-                //Scroll with keyboard too
-                modal.addEventListener('keydown', (event) => {
-
-                    const keyName = event.key;
-
-                    if (keyName === 'ArrowLeft' || keyName.toLowerCase() === 'a') {
-
-                        handsPos = moveLeft (handsPos, info)
-
-                        enableButtons (handsPos, info, handsR, handsL)
-
-                    }
-                    if (keyName === 'ArrowRight' || keyName.toLowerCase() === 'd') {
-
-                        handsPos = moveRight (handsPos, info)
-
-                        enableButtons (handsPos, info, handsR, handsL)
-
-                    }
-                
-                })
-
-                function updateByScroll (container) {
-
-                    let closestIndex = 0
-                    let closestDistance = Infinity
-                    const availableInfo = [...container.children].filter(i => i.style.display != 'none')
-
-                    availableInfo.forEach((child, index) => {
-
-                        const distance = Math.abs(container.scrollLeft - child.offsetLeft)
-
-                        if (distance < closestDistance) {
-
-                            closestDistance = distance
-                            closestIndex = index
-                            
-                        }
-
-                    })
-
-                    return closestIndex
-
                 }
-                function enableButtons (position, container, R, L) {
+            
+            })
 
-                    const availableInfo = [...container.children].filter(i => i.style.display != 'none')
+            function updateByScroll (container) {
 
-                    if (position >= availableInfo.length -1) {
+                let closestIndex = 0
+                let closestDistance = Infinity
+                const availableInfo = [...container.children].filter(i => i.style.display != 'none')
 
-                        R.disabled = true
-                        L.disabled = false
+                availableInfo.forEach((child, index) => {
 
-                    } else if (position <= 0) {
+                    const distance = Math.abs(container.scrollLeft - child.offsetLeft)
 
-                        L.disabled = true
-                        R.disabled = false
+                    if (distance < closestDistance) {
 
-                    } else {
-
-                        R.disabled = false
-                        L.disabled = false
-
+                        closestDistance = distance
+                        closestIndex = index
+                        
                     }
 
-                }
-
-                function moveRight (position, container) {
-
-                    const availableInfo = [...container.children].filter(i => i.style.display != 'none')
-
-                    position = Math.min(position + 1, availableInfo.length - 1)
-                    container.scrollTo({ left: availableInfo[position].offsetLeft, behavior: 'smooth' })
-
-                    return position
-                    
-                }
-                function moveLeft (position, container) {
-
-                    const availableInfo = [...container.children].filter(i => i.style.display != 'none')
-
-                    position = Math.max(position - 1, 0)
-                    container.scrollTo({ left: availableInfo[position].offsetLeft, behavior: 'smooth' })
-
-                    return position
-
-                }
-
-                //Get blinds HTML to display
-                iFrameBlind.addEventListener('load', () => {
-
-                    const blindCheck = modal.querySelector('#run1')
-                    const iframeDoc = iFrameBlind.contentDocument
-
-                    blindCheck.innerHTML = iframeDoc.querySelector('.blinds').innerHTML
-
-                    const blindBtns = blindCheck.querySelectorAll('button')
-
-                    blindBtns.forEach(e => e.remove())
-                    iFrameBlind.remove()
-
                 })
 
-                soundToHoverClass('.imgCardInfo', 'hoverCard')
+                return closestIndex
+
+            }
+            function enableButtons (position, container, R, L) {
+
+                const availableInfo = [...container.children].filter(i => i.style.display != 'none')
+
+                if (position >= availableInfo.length -1) {
+
+                    R.disabled = true
+                    L.disabled = false
+
+                } else if (position <= 0) {
+
+                    L.disabled = true
+                    R.disabled = false
+
+                } else {
+
+                    R.disabled = false
+                    L.disabled = false
+
+                }
 
             }
 
+            function moveRight (position, container) {
 
-        })
+                const availableInfo = [...container.children].filter(i => i.style.display != 'none')
 
-        //CSS fix
-        requestAnimationFrame(() => {
+                position = Math.min(position + 1, availableInfo.length - 1)
+                container.scrollTo({ left: availableInfo[position].offsetLeft, behavior: 'smooth' })
 
-            document.body.classList.remove('swal2-height-auto')
+                return position
+                
+            }
+            function moveLeft (position, container) {
 
-        })
+                const availableInfo = [...container.children].filter(i => i.style.display != 'none')
 
+                position = Math.max(position - 1, 0)
+                container.scrollTo({ left: availableInfo[position].offsetLeft, behavior: 'smooth' })
+
+                return position
+
+            }
+
+            //Get blinds HTML to display
+            iFrameBlind.addEventListener('load', () => {
+
+                const blindCheck = modal.querySelector('#run1')
+                const iframeDoc = iFrameBlind.contentDocument
+
+                blindCheck.innerHTML = iframeDoc.querySelector('.blinds').innerHTML
+
+                const blindBtns = blindCheck.querySelectorAll('button')
+
+                blindBtns.forEach(e => e.remove())
+                iFrameBlind.remove()
+
+            })
+
+            soundToHoverClass('.imgCardInfo', 'hoverCard')
+
+        }
+
+
+    })
+
+    //CSS fix
+    requestAnimationFrame(() => {
+
+        document.body.classList.remove('swal2-height-auto')
 
     })
 

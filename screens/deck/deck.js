@@ -332,7 +332,6 @@ export const screen = {
             localStorage.setItem('runInfo', '')
 
             const getDeck = runInfo[0][deckPos]
-            const getStake = runInfo[1][stakePos]
 
             const getSeed = new Math.seedrandom(getPos()+localStorage.getItem('lastAlive'))
             const potentialSeed = getSeed()
@@ -500,7 +499,7 @@ export const screen = {
             }))
 
             document.documentElement.style.setProperty('--openColor', '#850A0A')
-            document.documentElement.style.setProperty('--closeColor', '#B8E0AD')
+            document.documentElement.style.setProperty('--closeColor', '#8DBF7E')
             changeScreen('ante', 'curtain', true)
 
             function getPos () {

@@ -14,7 +14,13 @@ export function killCard (card) {
     const dpr = window.devicePixelRatio || 1
     const W = rect.width, H = rect.height
 
-    const maxDuration = 1000 / parseInt(localStorage.getItem('gameSpeed'))
+    if (!localStorage.getItem('gameSpeed') || localStorage.getItem('gameSpeed') <= 0) {
+
+        localStorage.setItem('gameSpeed', 1000)
+        
+    }
+
+    const maxDuration = Number(localStorage.getItem('gameSpeed'))
 
     //Canvas for points to burn
     const burnCanvas = document.createElement('canvas')
@@ -228,16 +234,19 @@ export function killCard (card) {
     }
 
     //End
+    let burnFinished
     function finish(){
 
-        burnCanvas.style.transition = 'opacity .15s ease'
+        burnCanvas.style.transition = `opacity ${(maxDuration/1000)/6.67}s ease`
         burnCanvas.style.opacity = '0'
 
         setTimeout(() => {
 
             card.remove()
 
-        }, 150);
+        }, maxDuration/6.67)
+
+        burnFinished = true
     }
 
     //Burn process
@@ -321,7 +330,7 @@ export function killCard (card) {
 
         pctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height)
 
-        for (let i = particles.length - 1; i >= 0; i--){
+        for (let i = particles.length - 1; i >= 0; i--) {
 
             const p = particles[i]
             p.vy += 0.03
@@ -341,6 +350,14 @@ export function killCard (card) {
         }
 
         pctx.globalAlpha = 1
+
+        if (particles.length === 0 && burnFinished) {
+
+            particleCanvas.remove()
+            particleCanvas = null
+            return 
+
+        }
         requestAnimationFrame(tickParticles)
 
     }

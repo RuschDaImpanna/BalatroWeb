@@ -43,7 +43,9 @@ function makeDraggable (card, container, showGhost) {
         card.style.left = rect.left + "px"
         card.style.top = rect.top + "px"
         card.style.width = rect.width + "px"
-        card.style.transformOrigin = "top left"
+        card.style.height = rect.height + "px"
+        card.style.boxSizing = "border-box" 
+        card.style.transformOrigin = `${offsetX}px ${offsetY}px`
         card.style.transform = `scale(1.15)`
         card.style.zIndex = "9999"
 
@@ -128,10 +130,10 @@ function makeDraggable (card, container, showGhost) {
             card.style.left = ''
             card.style.top = ''
             card.style.width = ''
+            card.style.height = ''
             card.style.transform = ''
+            card.style.transformOrigin = ''
             card.style.zIndex = ''
-            card.style.pointerEvents = ''
-            card.style.transform = ''
             
         })
 
@@ -232,24 +234,34 @@ function animateMove (container, moveFunc) {
 
 function animateFly (card, target, moveFunc) {
 
-    card.style.transform = "none"
+    const t = target.getBoundingClientRect()
 
-    const targetRect = target.getBoundingClientRect()
-    const cardRect = card.getBoundingClientRect()
+    //Card position is fixed based on top/left
+    const dx = t.left - parseFloat(card.style.left)
+    const dy = t.top - parseFloat(card.style.top)
 
-    const dx = targetRect.left - cardRect.left
-    const dy = targetRect.top - cardRect.top
+    let finished = false
 
-    card.style.transform = `translate(${dx}px, ${dy}px)`
+    function finish() {
 
-    function handleTransitionEnd() {
-
-        card.removeEventListener("transitionend", handleTransitionEnd)
-
+        if (finished) return
+        finished = true
+        card.removeEventListener("transitionend", onEnd)
         moveFunc?.()
 
     }
 
-    card.addEventListener("transitionend", handleTransitionEnd)
+    function onEnd(e) {
 
+        if (e.target !== card || e.propertyName !== 'transform') return
+        finish()
+
+    }
+
+    card.addEventListener("transitionend", onEnd)
+
+    card.style.transform = `translate(${dx}px, ${dy}px)`
+
+    setTimeout(finish, 400)
+    
 }
