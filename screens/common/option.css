@@ -76,6 +76,14 @@
 
             }
 
+            button:active {
+
+                background-color: #971010;
+                transform: translate(5px, 5px);
+                box-shadow: 2px 2px 0 black;
+                
+            }
+
         }
         
 

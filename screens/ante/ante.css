@@ -212,6 +212,7 @@
         button:active {
 
             background-color: #971010;
+            box-shadow: 2px 2px 0 black;
 
         }
         button:disabled {

@@ -146,6 +146,7 @@ export const screen = {
 
         playBtn.addEventListener('click', () => {
 
+            playBtn.disabled = true
             startNewRun()
 
         })

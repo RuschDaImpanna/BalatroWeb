@@ -68,29 +68,21 @@ export function getHandCondition (id) {
                 generate: 'generateStr8Flush'
 
             }
-
         case 9:
-            return { 
-
-                check: hasRoyalFlush,
-                generate: 'generateRoyalFlush'
-
-            }
-        case 10:
             return { 
 
                 check: hasPairSet,
                 generate: 'generateFive'
 
             }
-        case 11:
+        case 10:
             return { 
 
                 check: hasFlushHouse,
                 generate: 'generateFlushHouse'
 
             }
-        case 12:
+        case 11:
             return { 
 
                 check: hasFiveFlush,

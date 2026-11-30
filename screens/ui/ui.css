@@ -131,11 +131,12 @@
 
     }
 
-    button:not(:disabled, .swal2-close) {
+    button:not(:disabled, .swal2-close, .selected) {
 
         cursor: pointer;
 
-        font-size: 1.2em;
+        font-size: 1.5em;
+        padding: 5px 0;
 
         border: none;
         box-shadow: 5px 5px 0 black;
@@ -882,7 +883,7 @@
         height: 100%;
 
         display: grid;
-        grid-template-rows: 10% 90%;
+        grid-template-rows: auto minmax(0, 1fr);
         gap: 10px;
 
 
@@ -936,6 +937,8 @@
 
                     margin-left: 3px;
 
+                    width: 100%;
+
                     background-color: #1199F0;
                     border-radius: 10px;
 
@@ -943,6 +946,8 @@
                 .multTab {
 
                     margin-right: 3px;
+
+                    width: 100%;
 
                     background-color: #DF2525;
                     border-radius: 10px;
@@ -1014,6 +1019,13 @@
 
                     }
 
+                    .pokerMult p {
+
+                        padding: 5% 0;
+
+                    }
+                    
+
                 }
 
             }
@@ -1035,8 +1047,8 @@
             #poker1 {
 
                 width: 100%;
-                min-height: 300px;
-                max-height: 340px;
+                height: 100%;
+                max-height: none;
 
                 border: 3px solid #DF2525;
                 border-bottom: none;
@@ -1050,6 +1062,7 @@
 
                 display: grid;
                 place-items: center;
+                align-content: center;
                 grid-auto-columns: 100%;
                 grid-auto-flow: column;
                 gap: 35px;
@@ -1066,7 +1079,7 @@
                     scroll-snap-align: center;
 
                     display: grid;
-                    grid-template-rows: 0.3fr 0.5fr 0.3fr;
+                    grid-template-rows: 0.25fr 0.5fr 0.35fr;
 
                     overflow: hidden;
 
@@ -1126,7 +1139,7 @@
                     .handInfoCards {
 
                         display: grid;
-                        grid-template-columns: repeat(5, 1fr);
+                        grid-template-columns: repeat(5, minmax(0, 1fr));
 
                         place-items: center;
 
@@ -1168,8 +1181,6 @@
                 position: relative;
                 width: 100%;
                 height: 100%;
-
-                padding: 0 2rem;
                 box-sizing: border-box;
 
                 .left, .right {
@@ -1547,5 +1558,32 @@
     box-sizing: border-box;
 
     overflow: hidden;
+
+    .cardButtons {
+
+        box-sizing: border-box;
+        padding: 0 5vw;
+
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+
+        button {
+
+            background-color: #DF2525;
+
+            margin-right: 10px;
+            border-radius: 10px;
+
+        }
+
+        button:active, button.selected {
+
+            background-color: #971010;
+            transform: translate(5px, 5px);
+            box-shadow: 2px 2px 0 black;
+
+        }
+
+    }
 
 }

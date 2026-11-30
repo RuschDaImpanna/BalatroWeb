@@ -1,4 +1,5 @@
 import deck from '../../json/standardDeck.json' with { type: 'json' }
+import levels from '../../json/pokerLvls.json' with { type: 'json' }
 import { soundToClickClass, soundToHoverClass } from '../../js/sound.js'
 import { getHandCondition } from "../../screens/common/playHand.js"
 
@@ -29,6 +30,8 @@ export const execute = async () => {
 
             //Load SFX
             soundToClickClass('.swal2-container button', 'button')
+
+            const runInfo = JSON.parse(localStorage.getItem('runInfo'))
             
             const modal = Swal.getPopup()
 
@@ -48,6 +51,7 @@ export const execute = async () => {
             const infoDisplay = modal.querySelectorAll('.handInfoCards')
 
             //Find line of poker
+            const pokerLvlsInventory = runInfo.inventory.pokerLvls
             const linesPoker = modal.querySelectorAll('.pokerHandLine')
 
             //Menu buttons functions
@@ -99,10 +103,55 @@ export const execute = async () => {
 
             })
 
-            //If click on the lines, go to description of hand
+            //Lines level information
             soundToClickClass('.pokerHandLine', 'button')
             linesPoker.forEach((element, index) => {
 
+                const lvlItem = pokerLvlsInventory[pokerLvlsInventory.length - 1 - index]
+
+                const displays = {
+
+                    lvlDisplay: modal.querySelectorAll(`#lvl${lvlItem.id}`),
+                    timesDisplay: modal.querySelectorAll(`#times${lvlItem.id}`),
+                    chipsDisplay: modal.querySelectorAll(`#chips${lvlItem.id}`),
+                    multDisplay: modal.querySelectorAll(`#mult${lvlItem.id}`)
+
+                }
+
+                for (const [item, pairSet] of Object.entries(displays)){
+
+                    const key = item.replace('Display', '')
+
+                    for (const display of pairSet) {
+
+                        if (typeof lvlItem[key] != 'undefined') {
+
+                            display.textContent = display.textContent.replace(/##(.*?)##/, lvlItem[key])
+
+                            continue
+
+                        } else {
+
+                            const names = {
+
+                                'chips': 0,
+                                'mult': 1
+
+                            }
+
+                            const value = levels[pokerLvlsInventory.length - 1 - index].info[0].initValues[names[key]]
+
+                            display.textContent = display.textContent.replace(/##(.*?)##/, value)
+
+                            continue
+
+                        }
+                        
+                    }
+
+                }
+
+                //If click on the lines, go to description of hand
                 element.addEventListener('click', () => {
 
                     openCorrespondingTab(1, pokerInfo, modal, 'pokerAppear')
@@ -336,39 +385,26 @@ function placeHandCardsInfo (container, id) {
 
     }
 
-    function generateStr8Set (charge, royal) {
-        
+    function generateStr8Set(charge) {
 
-        let startStr8
-        const royalFind = template.filter(e => Number(e[1].slice(1)) == 10)
-
-        while (!startStr8 || Number(startStr8.slice(1)) >= 11) {
-
-            startStr8 = royal ? royalFind[Math.floor(Math.random()*4)][1]:template[Math.floor(Math.random()*52)][1]
-
-        }
+        const startValue = Math.floor(Math.random() * 10) + 1
 
         for (let i = 0; i < 5; i++) {
 
-            let currentValue = (Number(startStr8.slice(1))+i)%13
-            if (currentValue == 0) currentValue = 13
-
+            const currentValue = ((startValue + i - 1) % 13) + 1
             const templateValues = template.filter(e => Number(e[1].slice(1)) == currentValue)
-            const valueSelected = templateValues[Math.floor(Math.random()*4)][1]
+            const valueSelected = templateValues[Math.floor(Math.random() * templateValues.length)][1]
 
-            if (charge.filter(c => c.slice(0,1) == valueSelected.slice(0,1)).length >= 5) {
+            if (charge.filter(c => c.slice(0, 1) == valueSelected.slice(0, 1)).length >= 5) {
 
-                console.log('fail')
                 i--
                 continue
 
             }
 
             charge.push(valueSelected)
-            
         }
-
-
+        
     }
 
     function generateFlushSet (charge) {
@@ -483,13 +519,24 @@ function placeHandCardsInfo (container, id) {
         },
         generateStraight: () => {
 
-            const charge = []
-            const select = [true, true, true, true, true]
+            while (true) {
 
-            //Generate straight
-            generateStr8Set(charge, false)
+                const charge = []
+                const select = [true, true, true, true, true]
 
-            generateCards(charge, select)
+                //Generate straight
+                generateStr8Set(charge)
+
+                //Check if flush
+                if (!getHandCondition(5).check(charge, 0)) {
+
+                    generateCards(charge, select)
+                    
+                    return
+
+                }
+
+            }
 
         },
         generateFlush: () => {
@@ -567,42 +614,17 @@ function placeHandCardsInfo (container, id) {
         },
         generateStr8Flush: () => {
 
-            while (true) {
-
-                const charge = []
-                const select = [true, true, true, true, true]
-
-                //Generate straight
-                generateStr8Set(charge)
-
-                //Generate flush
-                generateFlushSet(charge)
-
-                //Check if royal flush
-                if (!getHandCondition(9).check(charge, 0)){
-
-                    generateCards(charge, select)
-
-                    return
-
-                }
-
-            }
-
-        },
-        generateRoyalFlush: () => {
-
             const charge = []
             const select = [true, true, true, true, true]
 
             //Generate straight
-            generateStr8Set(charge, true)
+            generateStr8Set(charge)
 
             //Generate flush
             generateFlushSet(charge)
 
             generateCards(charge, select)
-            
+
         },
         generateFive: () => {
 
@@ -691,18 +713,14 @@ function placeHandCardsInfo (container, id) {
             container.classList.add('cardInfoCont')
 
             container.style.position = 'relative'
-
             container.style.width = '100%'
-            container.style.height = '100%'
-            container.style.padding = '50% 0'
-            container.style.boxSizing = 'border-box'
+            container.style.aspectRatio = '14 / 19'
 
             if (!selected[index]) {
 
                 container.style.margin = '7px'
                 
                 container.style.width = 'calc(100% - 14px)'
-                container.style.height = 'calc(100% - 14px)'
 
             }
 
@@ -715,7 +733,7 @@ function placeHandCardsInfo (container, id) {
                 valueImg.src = `../assets/playCards/cards_${card}.png`
 
                 valueImg.style.position = 'absolute'
-                valueImg.style.left = 0
+                valueImg.style.inset = 0
 
             container.append(bgImg, valueImg)
 
