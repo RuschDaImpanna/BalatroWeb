@@ -1,14 +1,17 @@
 import { playSfx } from './sound.js'
 import { killCard } from '../screens/common/cardsAnim.js'
-
-document.addEventListener('DOMContentLoaded', loadScreen('main'))
+import { createScope, activate, dispose } from './lifecycle.js'
 
 const screen = document.getElementById('screen')
 const UI = document.getElementById('ui')
-let module
-let html
+
+let screenScope = null
 
 export async function changeScreen(newScreen, transition, hasUI) {
+
+    //Before starting animation. Kill all scopes
+    dispose(screenScope)
+    screenScope = null
 
     const gameSpeed = Number(localStorage.getItem('gameSpeed'))
 
@@ -168,51 +171,53 @@ export async function changeScreen(newScreen, transition, hasUI) {
 
 async function loadScreen(name, hasUI) {
 
+    // Create new screen active before import
+    screenScope = createScope()
+    activate(screenScope)
 
-    //Load JS and HTML
-    module = await import(`../screens/${name}/${name}.js`)
-    html = await fetch(`../screens/${name}/${name}.html`).then(r => r.text())
+    const mod = await import(`../screens/${name}/${name}.js`)
+    const html = await fetch(`../screens/${name}/${name}.html`).then(r => r.text())
 
     screen.innerHTML = html
-    document.title = module.screen.title
+    document.title = mod.screen.title
+    loadCSS(mod.screen.css, hasUI)
+    document.querySelector("link[rel='icon']").href = mod.screen.favicon
+    document.body.style.background = mod.screen.bg
 
-    // Load CSS
-    loadCSS(module.screen.css, hasUI)
-
-    //Change Favicon
-    const favicon = document.querySelector("link[rel='icon']")
-    favicon.href = module.screen.favicon
-
-    document.body.style.background = module.screen.bg
-
-    await module.screen.onLoad()
+    //Execute screen
+    await mod.screen.onLoad(screenScope)
 
 }
 
+let currentLinks = []
+let uiScope = null
 async function loadUI() {
 
-    //Load JS and HTML
-    module = await import(`../screens/ui/ui.js`)
-    html = await fetch(`../screens/ui/ui.html`).then(r => r.text())
+    dispose(uiScope)
+    uiScope = createScope()
+    activate(uiScope)
 
-    ui.innerHTML = html
+    const module = await import(`../screens/ui/ui.js`)
+    const html = await fetch(`../screens/ui/ui.html`).then(r => r.text())
 
-    //Load CSS
-    const link = document.createElement("link")
+    UI.innerHTML = html
 
-    link.rel = "stylesheet"
-    link.href = '../screens/ui/ui.css'
+    // Removes duplicated ui.css
+    if (!document.querySelector('link[href="../screens/ui/ui.css"]')) {
+        const link = document.createElement("link")
+        link.rel = "stylesheet"
+        link.href = '../screens/ui/ui.css'
+        document.head.appendChild(link)
+        currentLinks.push(link)
+    }
 
-    document.head.appendChild(link)
-    currentLinks.push(link)
-
-    await module.screen.onLoad()
+    await module.screen.onLoad(uiScope)
+    activate(null)
 
 }
 
 
 //Load CSS
-let currentLinks = []
 function loadCSS (files, hasUI) {
 
     for (const link of currentLinks) {
@@ -235,3 +240,5 @@ function loadCSS (files, hasUI) {
     })
 
 }
+
+loadScreen('main')
